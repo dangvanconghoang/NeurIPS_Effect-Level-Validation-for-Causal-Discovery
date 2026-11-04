@@ -1,0 +1,19 @@
+# Build B: produced the BOSS rows of experiment/*/results/. This py-tetrad commit
+# bundles the BOSS non-convergence iteration cap but has no run_fci_max, run_cfci
+# or run_boss_fci wrapper, so the PC, GRaSP and PAG-returning rows come from
+# build A (requirements-build-A.txt). Use a separate virtual environment per build.
+# JDK: java version 25.0.1 2025-10-21 LTS     Python: 3.13.9
+
+pandas==2.3.3
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.6.1
+statsmodels==0.14.6
+networkx==3.6.1
+matplotlib==3.10.8
+dowhy==0.14
+econml==0.16.0
+causal-learn==0.1.4.4
+JPype1==1.6.0
+py-tetrad @ git+https://github.com/cmu-phil/py-tetrad.git@fbf067e7a0f65eba44136bd02d361b5bf1b42fb9
+seaborn==0.13.2

@@ -1,0 +1,19 @@
+n 1170
+{"set": ["web3"], "DR": 0.1391043423610389, "DR_ci": [0.08065570852561887, 0.19755297619645895], "REG": 0.15452617008297342, "IPW": 0.14563976629169495}
+PLACEBO Refute: Use a Placebo Treatment | Estimated effect:0.1391043423610389 | New effect:-0.003794514046346184 | p value:0.96 | 
+SUBSET 0.1 Refute: Use a subset of data | Estimated effect:0.1391043423610389 | New effect:0.1759402986915712 | p value:0.0 | 
+SUBSET 0.5 Refute: Use a subset of data | Estimated effect:0.1391043423610389 | New effect:0.1062975628393526 | p value:0.0 | 
+SUBSET 0.8 Refute: Use a subset of data | Estimated effect:0.1391043423610389 | New effect:0.13292960683739372 | p value:0.0 | 
+SUBSET 0.9 Refute: Use a subset of data | Estimated effect:0.1391043423610389 | New effect:0.13113142676931688 | p value:0.0 | 
+{"set": ["total_pve_battle", "web3"], "DR": 0.07468514303424846, "DR_ci": [-0.008744336201573152, 0.15811462227007006], "REG": 0.06438765077727848, "IPW": 0.08204835349342887}
+{"set": ["total_pve_battle", "total_session", "web3"], "DR": 0.042949066759243586, "DR_ci": [-0.046830668709588734, 0.1327288022280759], "REG": 0.0437421116559793, "IPW": 0.053225728452981125}
+{"set": ["time_play_level1", "total_pve_battle", "total_session", "web3"], "DR": 0.05559149957739042, "DR_ci": [-0.03299336423661888, 0.14417636339139972], "REG": 0.03515592940490797, "IPW": 0.04860097243383377}
+AIPW ['web3'] {"AIPW_logistic": 0.14691339620161042, "se": 0.029928782119845784, "p": 9.165112895281879e-07}
+AIPW ['web3'] {"AIPW_gbm": 0.14760103040649053, "se": 0.030332426439794623, "p": 1.1381416016309487e-06}
+AIPW ['total_pve_battle', 'web3'] {"AIPW_logistic": 0.0816109826821879, "se": 0.038329757041652736, "p": 0.03323930495403071}
+AIPW ['total_pve_battle', 'web3'] {"AIPW_gbm": 0.1121440165981276, "se": 0.13134130116299314, "p": 0.3931955043530757}
+AIPW ['total_pve_battle', 'total_session', 'web3'] {"AIPW_logistic": 0.05500692976461151, "se": 0.04081834978923294, "p": 0.1777861120064428}
+AIPW ['total_pve_battle', 'total_session', 'web3'] {"AIPW_gbm": 0.06368817641711431, "se": 0.17931344713970326, "p": 0.7224563082491517}
+AIPW ['time_play_level1', 'total_pve_battle', 'total_session', 'web3'] {"AIPW_logistic": 0.049520342029568926, "se": 0.04019000181031251, "p": 0.2178909073673363}
+AIPW ['time_play_level1', 'total_pve_battle', 'total_session', 'web3'] {"AIPW_gbm": 0.02695884143211381, "se": 0.20986785340146208, "p": 0.8977879037180843}
+DONE

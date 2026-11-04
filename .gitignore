@@ -1,0 +1,21 @@
+# Python and platform files
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+
+# Never publish third-party WoWAH raw data or parsed caches
+*.rar
+*.pkl
+**/wowah_raw.*
+
+# Never publish generated avatar-level WoWAH cohorts or subsamples
+experiment/wow/results/**/wow_data*.csv
+experiment/wow/results/subsamples/
+
+# Local build artefacts
+*.log.tmp
+*.pdf
+*.aux
+*.out
+

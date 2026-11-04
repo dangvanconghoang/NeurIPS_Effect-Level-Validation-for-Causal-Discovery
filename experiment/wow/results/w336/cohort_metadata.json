@@ -1,0 +1,45 @@
+{
+  "source": "WoWAH (Lee et al., MMSys 2011)",
+  "crawl_start": "2005-12-31 23:59:46",
+  "crawl_end": "2009-01-10 05:08:59",
+  "pvp_eligibility_level": 10,
+  "crawler_uptime_fraction": 0.8780843350026076,
+  "pvp_zones_matched": [
+    "Alterac Valley",
+    "Arathi Basin",
+    "Blade's Edge Arena",
+    "Eye of the Storm",
+    "Nagrand Arena",
+    "Ruins of Lordaeron",
+    "Strand of the Ancients",
+    "The Ring of Valor",
+    "Warsong Gulch"
+  ],
+  "column_roles": {
+    "web3": "guild membership at t0 (platform/social commitment)",
+    "time_play_level1": "hours observed at level 1 (onboarding friction)",
+    "total_pve_battle": "samples in PvE zones before t0 (baseline progression)",
+    "total_session": "distinct sessions before t0 (engagement intensity)",
+    "pvp": "seen in a PvP zone within 24h after t0 (treatment)",
+    "r1": "seen at all in 24-48h after t0 (outcome)"
+  },
+  "parameters": {
+    "input": "wowah.rar",
+    "inspect": false,
+    "output_dir": "experiment/wow/results/w336",
+    "eligibility_level": null,
+    "eligibility_support": 0.001,
+    "birth_level": 1,
+    "burn_in_days": 14,
+    "session_gap_slots": 3,
+    "downtime_ratio": 0.2,
+    "min_outcome_coverage": 0.8,
+    "match_n": null,
+    "treatment_window_hours": 336.0,
+    "outcome_window_hours": 24.0,
+    "seed": 20260725,
+    "cache": "experiment/wow/results/wowah_raw.pkl",
+    "chunk_rows": 2000000
+  },
+  "n": 9338
+}

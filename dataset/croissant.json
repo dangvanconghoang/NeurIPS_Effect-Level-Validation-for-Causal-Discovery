@@ -1,0 +1,264 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "description": {
+      "@container": "@language"
+    },
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "fileProperty": "cr:fileProperty",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "name": {
+      "@container": "@language"
+    },
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "sha256": "sc:sha256",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "name": "game-telemetry-data",
+  "alternateName": [
+    "hoangdang09/game-telemetry-data",
+    "Game Telemetry Dataset"
+  ],
+  "description": "A de-identified, user-level behavioral telemetry dataset from a deployed Web3 role-playing game, released for causal inference and observational analysis of early PvP exposure and Day-1 retention.",
+  "url": "https://huggingface.co/datasets/hoangdang09/game-telemetry-data",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "conformsTo": [
+    "http://mlcommons.org/croissant/1.1",
+    "http://mlcommons.org/croissant/RAI/1.0"
+  ],
+  "version": "1.0.0",
+  "datePublished": "2026-05-02",
+  "citeAs": "Anonymous. Game Telemetry Dataset. Hugging Face Datasets, 2026. https://huggingface.co/datasets/hoangdang09/game-telemetry-data",
+  "creator": {
+    "@type": "Person",
+    "name": "anonymous",
+    "url": "https://huggingface.co/hoangdang09"
+  },
+  "keywords": [
+    "game telemetry",
+    "causal discovery",
+    "effect-level validation",
+    "sensitivity analysis",
+    "web3 game",
+    "causal inference",
+    "observational analysis",
+    "player retention",
+    "PvP engagement",
+    "tabular",
+    "real-world telemetry",
+    "Croissant",
+    "Responsible AI"
+  ],
+  "isLiveDataset": false,
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "train-parquet",
+      "name": "train-00000-of-00001.parquet",
+      "description": "Public six-variable, user-level analytic sample (train split) hosted on Hugging Face in Parquet format.",
+      "contentUrl": "https://huggingface.co/datasets/hoangdang09/game-telemetry-data/resolve/main/data/train-00000-of-00001.parquet",
+      "encodingFormat": "application/x-parquet",
+      "contentSize": "9956 B",
+      "sha256": "6d5c3147d924ac406441e6782d8322dc823f2c3308884646d79e29e2a7cedf20"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "game_telemetry_records",
+      "name": "game_telemetry_records",
+      "description": "One row per de-identified user in the complete-case analytic sample. The public release contains 1,280 observations and six variables: treatment, outcome, and four pre-treatment covariates.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "game_telemetry_records/web3",
+          "name": "web3",
+          "description": "Wallet connection status, encoded as a binary proxy for platform commitment.",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileObject": {
+              "@id": "train-parquet"
+            },
+            "extract": {
+              "column": "web3"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "game_telemetry_records/total_session",
+          "name": "total_session",
+          "description": "Total login sessions before treatment time, used as a proxy for engagement intensity.",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileObject": {
+              "@id": "train-parquet"
+            },
+            "extract": {
+              "column": "total_session"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "game_telemetry_records/time_play_level1",
+          "name": "time_play_level1",
+          "description": "Time spent on Level 1 before treatment time, used as a proxy for onboarding friction.",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileObject": {
+              "@id": "train-parquet"
+            },
+            "extract": {
+              "column": "time_play_level1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "game_telemetry_records/total_pve_battle",
+          "name": "total_pve_battle",
+          "description": "Number of PvE battles before treatment time, used as a proxy for baseline progression.",
+          "dataType": "cr:Float64",
+          "source": {
+            "fileObject": {
+              "@id": "train-parquet"
+            },
+            "extract": {
+              "column": "total_pve_battle"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "game_telemetry_records/pvp",
+          "name": "pvp",
+          "description": "Treatment indicator: early exposure to or participation in the optional Arena/PvP mode during the first-day window.",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileObject": {
+              "@id": "train-parquet"
+            },
+            "extract": {
+              "column": "pvp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "game_telemetry_records/r1",
+          "name": "r1",
+          "description": "Outcome indicator: Day-1 retention, equal to 1 if the user returned during hours 24-48 and 0 otherwise.",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileObject": {
+              "@id": "train-parquet"
+            },
+            "extract": {
+              "column": "r1"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "rai:dataCollection": "This dataset contains real behavioral telemetry from a deployed Web3 role-playing game. Gameplay telemetry was collected through Firebase during normal gameplay over a five-month worldwide collection period in 2024. Exact calendar months are withheld to reduce re-identification and business-sensitivity risks. Users consented to gameplay telemetry collection under the game's Terms of Service and/or Privacy Policy. No prospective intervention, crowdsourcing task, or human-subject experiment was conducted for this public dataset release.",
+  "rai:dataCollectionType": [
+    "Passive Data Collection",
+    "Software Collection",
+    "Direct measurement"
+  ],
+  "rai:dataCollectionRawData": "The raw operational telemetry contained 77,698 users and 26 telemetry-derived features covering sessions, progression milestones, economic transactions, and system interactions. The public release is a de-identified, six-variable, user-level analytic subset.",
+  "rai:dataCollectionMissingData": "The public analytic sample is a complete-case dataset after quality filters and missingness removal. Rows removed during cohort construction, quality filtering, missingness filtering, and overlap trimming are not included in the public file.",
+  "rai:dataPreprocessingProtocol": [
+    "The raw telemetry contained 77,698 users and 26 telemetry-derived features captured through Firebase.",
+    "The analysis cohort was restricted to paying players, yielding 1,376 users.",
+    "Quality filters and missingness removal produced the complete-case public analytic sample of 1,280 observations.",
+    "For final effect estimates in the accompanying paper, overlap trimming further restricted the common-support sample to 1,170 users; this trimmed analysis sample is documented separately from the public 1,280-row dataset.",
+    "The unit of analysis is the individual user. Treatment time is defined as the timestamp of first PvP exposure. Covariates are constructed only from behavior observed before treatment time, so post-treatment information is not used for discovery, adjustment, or overlap diagnostics.",
+    "The released file removes direct identifiers and raw event-level telemetry. It retains only aggregate user-level variables needed to reproduce the reported causal analysis."
+  ],
+  "rai:dataAnnotationProtocol": "No human annotation task was used. Treatment, outcome, and covariates are derived from instrumented gameplay telemetry definitions: PvP indicates early competitive-mode exposure, R1 indicates return during hours 24-48, and the remaining variables summarize pre-treatment wallet connection, onboarding time, PvE battles, and session count.",
+  "rai:personalSensitiveInformation": [
+    "The public dataset contains no direct identifiers. It does not include user IDs, wallet addresses, device IDs, IP addresses, email addresses, raw timestamps, raw event logs, or raw transaction logs.",
+    "The public dataset includes de-identified user-level behavioral aggregates and a binary Web3 wallet-connection indicator. Although these fields are not direct identifiers, behavioral telemetry can still be sensitive in some contexts; users should avoid attempts to re-identify players or link the data with external information.",
+    "Exact calendar months are withheld as an additional risk-reduction measure."
+  ],
+  "rai:dataUseCases": [
+    "Intended use: causal inference, observational analysis, and evaluation of adjustment, overlap, refutation, and causal-discovery workflows for early PvP exposure and Day-1 retention.",
+    "Construct validity: PvP measures early exposure to the optional competitive gameplay loop; R1 measures return during hours 24-48; Web3 is a proxy for platform commitment; time_play_level1 is a proxy for onboarding friction; total_pve_battle is a proxy for baseline progression; total_session is a proxy for engagement intensity.",
+    "Validity has been established only for the accompanying game-telemetry analysis context. The dataset is not validated for demographic fairness analysis, individual player scoring, general-purpose retention benchmarking, or policy decisions about other games or player populations."
+  ],
+  "rai:dataLimitations": [
+    "The dataset is not representative of all players, all Web3 users, all RPGs, or the full deployed-game population. The analytic cohort is restricted to paying players and users active until PvP eligibility.",
+    "The treatment is self-selected rather than randomized. Causal conclusions require adjustment assumptions and remain vulnerable to residual or unmeasured confounding.",
+    "The public release contains only six aggregate analysis variables. It omits the raw 26-feature telemetry matrix, raw event logs, timestamps, user identifiers, and detailed acquisition context.",
+    "The dataset does not include demographics such as age, gender, language, country, or socioeconomic status, so demographic representativeness and fairness claims cannot be evaluated.",
+    "Exact collection months within 2024 are intentionally withheld. The dataset should not be used for time-series seasonality analysis or claims requiring exact calendar timing."
+  ],
+  "rai:dataBiases": [
+    "PvP exposure is optional, so treated users are self-selected. In the analytic sample, PvP-exposed users are more active and more likely to have Web3 wallet connection than non-PvP users.",
+    "The cohort restriction to paying players underrepresents non-paying players and may overrepresent more committed or higher-value users.",
+    "Users who churn before PvP eligibility are excluded, which underrepresents the earliest churn population.",
+    "The data were collected worldwide, but the public release does not include country or regional fields; regional coverage and regional imbalance cannot be assessed from the released file."
+  ],
+  "rai:dataSocialImpact": "Potential benefits include transparent evaluation of causal-discovery and effect-validation methods on real behavioral telemetry, helping researchers and product teams avoid overinterpreting unstable graph structures. Potential risks include misuse for engagement optimization, player targeting, or retention manipulation without adequate user-welfare, privacy, or fairness review. The release mitigates some privacy risks by excluding direct identifiers, raw timestamps, wallet addresses, and raw event logs, but users should still treat behavioral telemetry as sensitive and avoid re-identification or individual-level profiling.",
+  "rai:hasSyntheticData": false,
+  "rai:dataReleaseMaintenancePlan": "The dataset is hosted on Hugging Face as version 1.0.0 and is not a live dataset. Corrections should be handled through explicit version updates and documented in the Hugging Face dataset card or repository history.",
+  "prov:wasDerivedFrom": [
+    {
+      "@type": "sc:Dataset",
+      "name": "First-party Firebase operational telemetry from a deployed Web3 RPG",
+      "description": "Raw, non-public operational telemetry collected during normal gameplay in 2024 from users who consented to telemetry collection. The public dataset is not derived from a third-party public dataset."
+    }
+  ],
+  "prov:wasGeneratedBy": {
+    "@type": "prov:Activity",
+    "name": "Firebase telemetry collection, cohort construction, aggregation, and de-identification",
+    "description": "Data collection: Firebase captured real gameplay telemetry from a deployed Web3 RPG over a five-month worldwide collection period in 2024; exact months are withheld. Preprocessing: the raw telemetry was restricted to paying players, filtered for quality and missingness, aggregated at the user level, temporally sliced so covariates precede treatment, and reduced to six public analysis variables. De-identification: user IDs, wallet addresses, device IDs, IP addresses, email addresses, raw timestamps, raw transaction logs, and raw event logs were excluded from the public release. Annotation: no human annotation workforce was used; labels are telemetry-derived variables."
+  }
+}

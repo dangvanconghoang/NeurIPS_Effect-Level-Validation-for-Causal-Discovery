@@ -1,0 +1,8 @@
+step,avatars
+avatars in raw crawl,91064
+first observed at level <= 1,59654
+first seen after 14-day burn-in,58655
+reached PvP eligibility (active until t0),11795
+360.0h of follow-up available before crawl end,11730
+outcome window >= 80% crawler coverage,9338
+complete pre-t0 covariate history,9338

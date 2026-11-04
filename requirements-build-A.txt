@@ -1,0 +1,20 @@
+# Build A: produced the PC, GRaSP and PAG-returning (FCI, CFCI, FCI-MAX, GFCI,
+# BOSS-FCI, GRaSP-FCI) rows of experiment/*/results/. Its py-tetrad provides
+# run_fci_max, run_cfci and run_boss_fci, but BOSS does not terminate under
+# required edges. BOSS rows come from build B (requirements.txt).
+# JDK: java version 25.0.1 2025-10-21 LTS     Python: 3.12.12
+# Use a separate virtual environment per build; the two pin different py-tetrad commits.
+
+pandas==2.3.3
+numpy==1.26.4
+scipy==1.11.4
+scikit-learn==1.6.1
+statsmodels==0.14.5
+networkx==3.5
+matplotlib==3.10.6
+dowhy==0.14
+econml==0.16.0
+causal-learn==0.1.4.3
+JPype1==1.6.0
+py-tetrad @ git+https://github.com/cmu-phil/py-tetrad.git@38bfa0240022b66ac2d56a46bdc1395e31e988f2
+seaborn==0.13.2
